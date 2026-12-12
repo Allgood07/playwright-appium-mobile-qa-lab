@@ -1,0 +1,7 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "types": ["node", "react"]
+  },
+  "include": ["App.tsx", "playwright.config.ts", "tests/**/*.ts"]
+}

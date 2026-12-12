@@ -1,0 +1,12 @@
+node_modules/
+.appium/
+playwright-report/
+test-results/
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/**/.cxx/
+android/local.properties
+*.keystore
+.env*
+.DS_Store

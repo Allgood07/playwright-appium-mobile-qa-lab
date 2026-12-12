@@ -1,0 +1,36 @@
+{
+  "name": "playwright-appium-mobile-qa-lab",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x",
+    "npm": "10.x"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "api": "node api/server.mjs",
+    "appium:install": "appium driver install uiautomator2@6.7.0",
+    "appium:start": "appium --address 127.0.0.1 --port 4723",
+    "test:android": "playwright test tests/android-smoke.spec.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.5",
+    "@babel/runtime": "7.28.4",
+    "@playwright/test": "1.58.2",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native-community/cli-platform-android": "20.0.0",
+    "@react-native/babel-preset": "0.81.5",
+    "@react-native/metro-config": "0.81.5",
+    "@react-native/typescript-config": "0.81.5",
+    "@types/node": "22.15.3",
+    "@types/react": "19.1.0",
+    "appium": "3.2.0",
+    "typescript": "5.8.3",
+    "webdriverio": "9.23.3"
+  }
+}
