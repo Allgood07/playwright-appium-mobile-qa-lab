@@ -63,10 +63,19 @@ jobs:
 
       - name: Enable hardware acceleration for the emulator
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          mkdir -p diagnostics
+          {
+            trap 'status=$?; printf "::error title=KVM setup::%s (exit %s)\n" "$BASH_COMMAND" "$status"; exit "$status"' ERR
+            set -x
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm --settle
+            id
+            stat -c '%A %U:%G %t:%T %n' /dev/kvm
+            test -c /dev/kvm
+            test -r /dev/kvm
+            test -w /dev/kvm
+          } 2>&1 | tee diagnostics/kvm.log
 
       - name: Boot emulator and run the normal business spec
         uses: reactivecircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
