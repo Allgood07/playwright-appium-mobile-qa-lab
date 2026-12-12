@@ -42,10 +42,23 @@ jobs:
           npm run appium:install
           npm run typecheck
 
+      - name: Add the hosted Android SDK tools to PATH
+        run: |
+          for sdkmanager in "$ANDROID_HOME"/cmdline-tools/{latest,*}/bin/sdkmanager; do
+            if [[ -x "$sdkmanager" ]]; then
+              dirname "$sdkmanager" >> "$GITHUB_PATH"
+              echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+              exit 0
+            fi
+          done
+          echo '::error title=Android SDK::sdkmanager not found under ANDROID_HOME/cmdline-tools'
+          exit 1
+
       - name: Assemble a standalone x86_64 APK
         run: |
           mkdir -p diagnostics
-          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          sdkmanager --licenses < <(yes) > diagnostics/sdk-licenses.log
+          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1' 2>&1 | tee diagnostics/sdk-install.log
           (cd android && ./gradlew --no-daemon --max-workers=4 :app:assembleRelease -PreactNativeArchitectures=x86_64) 2>&1 | tee diagnostics/gradle.log
 
       - name: Enable hardware acceleration for the emulator
