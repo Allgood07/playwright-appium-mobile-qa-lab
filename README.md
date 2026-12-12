@@ -1,12 +1,22 @@
 # Playwright + Appium Mobile QA Lab
 
-A minimal Android smoke test: Appium launches a native React Native app on an Android emulator and reads the text `Mobile QA Lab is ready` by accessibility ID. In the same test, Playwright’s API client checks that a separate loopback API returns HTTP `200` and `{"status":"ok"}` from `/health`. The app itself does not call that API. No browser or Metro server is needed for the test.
+**One submission, two attempts, one task.** The Android app submits a request to check the ice stock. The local API stores the task, then closes the connection before sending a response. The user backgrounds the app, opens it again and taps **Повторить** (Retry). The app reuses the original submission ID. A confirmation on screen alone cannot tell whether a duplicate task was created.
 
-Scope: Stage A only. No business workflow, fault injection, iOS, video, or CI.
+[One Playwright spec](tests/assignment-retry.spec.ts) uses Appium for native Android UI and lifecycle, and a separate Playwright API client to observe the server before backgrounding and after retry. The [original app launch and `/health` smoke](tests/android-smoke.spec.ts) is still available. No browser or Metro server is needed.
+
+Scope: Stage B, on a local Android emulator. Foreground → background → foreground, not process death or a real production outage. No iOS, video, or CI.
 
 ## Verified run
 
-On macOS 15.7.4 (Apple Silicon), `ANDROID_SERIAL=emulator-5556 npm run test:android` exited `0`: **1 passed** in 8.9 s (1 worker, no retries). The APK was uninstalled after the test, both local servers stopped, and the emulator was shut down.
+On macOS 15.7.4 (Apple Silicon), with 1 worker and no Playwright retries:
+
+| Run | Result |
+| --- | --- |
+| Normal | 1 passed in 16.9 s: confirmation in UI, two attempts with the same ID and one stored task. |
+| Duplicate control | 1 failed as intended: same confirmation and same two-attempt check passed; task count was **2** instead of **1**. |
+| Original smoke on the Stage B build | 1 passed in 9.5 s. |
+
+[Observed server records, Android states and cleanup](docs/stage-b-evidence.md).
 
 - Android 15 / API 35, AOSP `arm64-v8a` image revision 2 (`AE3A.240806.019`); Emulator 37.3.10; Platform-Tools 37.0.3.
 - Node.js 22.17.1, npm 10.9.2, Corretto JDK 17.0.21.1, Gradle 8.14.3; React Native 0.81.5.
@@ -51,10 +61,30 @@ In a second terminal with the same SDK and JDK environment, from the repository 
 export APPIUM_HOME="$PWD/.appium"
 adb -s emulator-5556 wait-for-device
 adb -s emulator-5556 shell getprop sys.boot_completed  # wait for 1 before proceeding
-ANDROID_SERIAL=emulator-5556 npm run test:android
 ```
 
-Playwright starts and stops the loopback API and Appium. Use a dedicated emulator: Appium installs and removes `com.mobileqalab` with `fullReset`. The HTML report is at `playwright-report/index.html`. Stop the emulator when finished:
+Run the normal scenario (exit `0`):
+
+```sh
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=0 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-normal \
+  npm run test:assignment -- --output=test-results/assignment-normal
+```
+
+Run the same spec and assertions with server deduplication disabled (expected exit `1`, `stored tasks after retry`: expected `1`, received `2`):
+
+```sh
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-control \
+  npm run test:assignment -- --output=test-results/assignment-control
+```
+
+`LAB_DUPLICATE_TASKS` defaults to `0`. Both modes drop the first response **after** saving the task; only handling of the retry differs. Playwright attaches before/after server data, the Appium lifecycle states and a screenshot of the confirmation to each report. Open one with `npx --no-install playwright show-report playwright-report/assignment-normal` (or substitute `assignment-control`). To run the original smoke separately:
+
+```sh
+ANDROID_SERIAL=emulator-5556 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/smoke \
+  npm run test:android -- --output=test-results/smoke
+```
+
+Playwright starts and stops the loopback API and Appium. The business fixture allocates a unique in-memory run and passes its ID to the app via an Android intent. The app sends the actual POSTs via the emulator’s host alias `10.0.2.2`; Playwright reads the run separately at `127.0.0.1`. The fixture deletes that run and verifies `GET` returns `404` even after the expected failure. Use a dedicated emulator: Appium installs and removes `com.mobileqalab` with `fullReset`. Stop the emulator when finished:
 
 ```sh
 adb -s emulator-5556 emu kill
@@ -62,6 +92,7 @@ adb -s emulator-5556 emu kill
 
 ## Code
 
-- [`App.tsx`](App.tsx): single React Native screen.
-- [`api/server.mjs`](api/server.mjs): local health endpoint.
-- [`tests/android-smoke.spec.ts`](tests/android-smoke.spec.ts): the native UI and API checks in one smoke test, with an Appium session fixture and a screen object in [`tests/support/`](tests/support/).
+- [`App.tsx`](App.tsx): React Native screen, submit/retry state and client-generated submission ID.
+- [`api/server.mjs`](api/server.mjs): local health and submission API, response drop, and per-run test endpoints.
+- [`tests/assignment-retry.spec.ts`](tests/assignment-retry.spec.ts): independently checks what was stored and what the user sees, in both server modes.
+- [`tests/android-smoke.spec.ts`](tests/android-smoke.spec.ts): the original native ready screen and API health check.

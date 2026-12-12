@@ -5,8 +5,12 @@ import { remote } from 'webdriverio';
 
 export const appPackage = 'com.mobileqalab';
 
-export const test = base.extend<{ android: WebdriverIO.Browser }>({
-  android: async ({}, use) => {
+export const test = base.extend<{
+  android: WebdriverIO.Browser;
+  appIntentArguments: string | undefined;
+}>({
+  appIntentArguments: [undefined, { option: true }],
+  android: async ({ appIntentArguments }, use) => {
     const serial = process.env.ANDROID_SERIAL;
     if (!serial || !/^emulator-\d+$/.test(serial)) {
       throw new Error('Set ANDROID_SERIAL to the dedicated Android emulator (e.g. emulator-5556)');
@@ -30,6 +34,7 @@ export const test = base.extend<{ android: WebdriverIO.Browser }>({
         'appium:app': apk,
         'appium:appPackage': appPackage,
         'appium:appActivity': '.MainActivity',
+        ...(appIntentArguments ? { 'appium:optionalIntentArguments': appIntentArguments } : {}),
         'appium:fullReset': true,
       },
     });

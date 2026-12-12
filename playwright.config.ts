@@ -11,7 +11,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      name: 'Health API',
+      name: 'Lab API',
       command: 'npm run api',
       url: 'http://127.0.0.1:3100/health',
       reuseExistingServer: false,
