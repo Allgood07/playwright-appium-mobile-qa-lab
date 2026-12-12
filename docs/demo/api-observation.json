@@ -1,0 +1,41 @@
+{
+  "runId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f",
+  "before": {
+    "attempts": [
+      {
+        "submissionId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f:1",
+        "outcome": "response-dropped"
+      }
+    ],
+    "tasks": [
+      {
+        "taskId": "f624c867-c150-4e38-a6ef-8e87cf52d9b0",
+        "submissionId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f:1",
+        "text": "Проверить остаток льда к вечерней смене"
+      }
+    ]
+  },
+  "after": {
+    "attempts": [
+      {
+        "submissionId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f:1",
+        "outcome": "response-dropped"
+      },
+      {
+        "submissionId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f:1",
+        "outcome": "ack-sent"
+      }
+    ],
+    "tasks": [
+      {
+        "taskId": "f624c867-c150-4e38-a6ef-8e87cf52d9b0",
+        "submissionId": "6bfdaef1-e6f3-4f32-b8fd-1bdfc18f816f:1",
+        "text": "Проверить остаток льда к вечерней смене"
+      }
+    ]
+  },
+  "cleanup": {
+    "deleteStatus": 204,
+    "subsequentGetStatus": 404
+  }
+}
