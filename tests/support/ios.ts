@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { remote } from 'webdriverio';
 import { test as assignmentTest } from './assignment-run';
 
+export const iosBundleId = 'com.mobileqalab.ios';
+
 export const test = assignmentTest.extend<{ ios: WebdriverIO.Browser }>({
   ios: [async ({ run }, use) => {
     const udid = process.env.IOS_SIMULATOR_UDID;
@@ -24,7 +26,7 @@ export const test = assignmentTest.extend<{ ios: WebdriverIO.Browser }>({
         'appium:automationName': 'XCUITest',
         'appium:udid': udid,
         'appium:app': app,
-        'appium:bundleId': 'com.mobileqalab.ios',
+        'appium:bundleId': iosBundleId,
         'appium:processArguments': { args: ['--lab-run-id', run.id] },
         'appium:derivedDataPath': resolve('ios/DerivedData/WDA'),
         'appium:wdaLaunchTimeout': 120_000,

@@ -1,28 +1,23 @@
 import { expect } from '@playwright/test';
-import { AssignmentScreen } from './support/assignment-screen';
 import { test } from './support/ios';
+import { IosAssignmentScreen } from './support/ios-assignment-screen';
 
 const assignment = 'Проверить остаток льда к вечерней смене';
 
 test('iOS shows a lost response after one native Send while the API stores one task', async ({ ios, run }, testInfo) => {
-  const screen = new AssignmentScreen(ios);
+  const screen = new IosAssignmentScreen(ios);
   expect(await run.observe()).toEqual({ attempts: [], tasks: [] });
 
   let after: Awaited<ReturnType<typeof run.observe>>;
   try {
     await test.step('Enter and read back the exact text through the native field', async () => {
-      const input = await ios.$('~assignment-input');
-      await input.waitForDisplayed({ timeout: 15_000 });
-      await input.click();
-      await expect.poll(() => ios.isKeyboardShown()).toBe(true);
-      await input.setValue(assignment);
-      expect(await input.getAttribute('value')).toBe(assignment);
+      expect(await screen.enterDraft(assignment)).toBe(assignment);
     });
     await test.step('Tap Send once and observe the lost response; do not tap Retry', async () => {
-      await (await ios.$('~assignment-send')).click();
+      await screen.send();
       expect(await screen.readUnconfirmed()).toBe('Подтверждение не получено');
       expect(await screen.isRetryVisible()).toBe(true);
-      expect(await (await ios.$('~assignment-retry')).isEnabled()).toBe(true);
+      expect(await screen.isRetryEnabled()).toBe(true);
     });
   } finally {
     // Capture the actual attempt sequence even if iOS shows an unexpected UI state.
