@@ -1,0 +1,32 @@
+{
+  "configuration": {
+    "provider": "openai-codex",
+    "model": "gpt-6.2-sol",
+    "stopReason": "stop"
+  },
+  "reasoning": [
+    "medium"
+  ],
+  "sessions": {
+    "r17": {
+      "packetSha256": "76d58f3df459c95b9d5be3164e2f36bdecd889bb29c5423478e32947ca6b0a7a",
+      "firstResponseSha256": "d2fd4843cf283ae02874185a1bcede50a1482dc9b3415e79bf28488bd47db36b",
+      "recordedMessageRoles": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "noToolCalls": true
+    },
+    "r42": {
+      "packetSha256": "107cc40031efac6983dae162612adcd9a7448315206dbe0df95936a7b9be997a",
+      "firstResponseSha256": "c3fb9bb19df9e0abecd2765c40d9534090f95c4ac38f5105e4593f24ed113f95",
+      "recordedMessageRoles": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "noToolCalls": true
+    }
+  }
+}

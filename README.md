@@ -13,6 +13,8 @@ A [separate local Android test (E1)](docs/android-cold-restart.md) checks that t
 - **Android 15 emulator:** cases B and D run in GitHub Actions.
 - **iPhone 16e Simulator (iOS 26.3):** the short pilot and case B were verified locally through Appium XCUITest. See the [iOS instructions](ios/README.md) and [case B evidence](ios/evidence/assignment-retry.json). No iOS CI, physical iPhone test, or case D on iOS.
 
+See the [blind QA Reviewer experiment](docs/reviewer-blind-pair.md) for a controlled comparison of two tests that see the same successful UI but differ in whether they catch a duplicate task. The experiment is separate from ordinary test discovery and CI.
+
 ## CI evidence
 
 The Android CI job runs exactly two normal scenarios in one Playwright invocation on Android 15 (`x86_64`), using one APK build, one worker, and no retries:

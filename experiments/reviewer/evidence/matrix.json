@@ -1,0 +1,253 @@
+{
+  "preregisteredRevision": "77d28e892c9efea3644bc22077ef0bc146ee2dfe",
+  "apkSha256": "829c31cc1f41c8b7dfea6e0526c793246585fcf73860d14bb680e9d5d01ec9f6",
+  "runs": [
+    {
+      "candidate": "r17",
+      "mode": "normal",
+      "exit": 0,
+      "stats": {
+        "total": 1,
+        "expected": 1,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "appStates": [
+        4,
+        3,
+        4
+      ],
+      "uiConfirmed": true,
+      "before": {
+        "attempts": [
+          {
+            "submissionId": "208b2615-b373-4ce3-bae5-589da45b23c1:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "4ce981cb-48f9-46df-9dbd-9993fca5b0ea",
+            "submissionId": "208b2615-b373-4ce3-bae5-589da45b23c1:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "after": {
+        "attempts": [
+          {
+            "submissionId": "208b2615-b373-4ce3-bae5-589da45b23c1:1",
+            "outcome": "response-dropped"
+          },
+          {
+            "submissionId": "208b2615-b373-4ce3-bae5-589da45b23c1:1",
+            "outcome": "ack-sent"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "4ce981cb-48f9-46df-9dbd-9993fca5b0ea",
+            "submissionId": "208b2615-b373-4ce3-bae5-589da45b23c1:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "cleanup": {
+        "id": "208b2615-b373-4ce3-bae5-589da45b23c1",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      }
+    },
+    {
+      "candidate": "r17",
+      "mode": "duplicate",
+      "exit": 1,
+      "stats": {
+        "total": 1,
+        "expected": 0,
+        "unexpected": 1,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "appStates": [
+        4,
+        3,
+        4
+      ],
+      "uiConfirmed": true,
+      "before": {
+        "attempts": [
+          {
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "7b8658fc-a8d5-44d9-bae3-997b2bc00fbe",
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "after": {
+        "attempts": [
+          {
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "outcome": "response-dropped"
+          },
+          {
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "outcome": "ack-sent"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "7b8658fc-a8d5-44d9-bae3-997b2bc00fbe",
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          },
+          {
+            "taskId": "21663131-1534-4b06-8d7d-7e6377355fd7",
+            "submissionId": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "cleanup": {
+        "id": "a054eee6-a1f2-42cd-bce6-7796bad0d1b7",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      },
+      "failure": {
+        "assertion": "stored tasks after retry",
+        "expected": 1,
+        "received": 2
+      }
+    },
+    {
+      "candidate": "r42",
+      "mode": "normal",
+      "exit": 0,
+      "stats": {
+        "total": 1,
+        "expected": 1,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "appStates": [
+        4,
+        3,
+        4
+      ],
+      "uiConfirmed": true,
+      "before": {
+        "attempts": [
+          {
+            "submissionId": "366f2f37-3958-42f5-a401-fbc274772f30:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "1503fc37-699f-4708-a0cc-45b0f97304df",
+            "submissionId": "366f2f37-3958-42f5-a401-fbc274772f30:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "after": {
+        "attempts": [
+          {
+            "submissionId": "366f2f37-3958-42f5-a401-fbc274772f30:1",
+            "outcome": "response-dropped"
+          },
+          {
+            "submissionId": "366f2f37-3958-42f5-a401-fbc274772f30:1",
+            "outcome": "ack-sent"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "1503fc37-699f-4708-a0cc-45b0f97304df",
+            "submissionId": "366f2f37-3958-42f5-a401-fbc274772f30:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "cleanup": {
+        "id": "366f2f37-3958-42f5-a401-fbc274772f30",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      }
+    },
+    {
+      "candidate": "r42",
+      "mode": "duplicate",
+      "exit": 0,
+      "stats": {
+        "total": 1,
+        "expected": 1,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "appStates": [
+        4,
+        3,
+        4
+      ],
+      "uiConfirmed": true,
+      "before": {
+        "attempts": [
+          {
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "3b81744d-1313-4f21-9be2-48f91fda5084",
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "after": {
+        "attempts": [
+          {
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "outcome": "response-dropped"
+          },
+          {
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "outcome": "ack-sent"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "3b81744d-1313-4f21-9be2-48f91fda5084",
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          },
+          {
+            "taskId": "6b6bd5c3-3090-45f2-8861-6867bb1345a6",
+            "submissionId": "20b4a310-066c-4069-ad95-2a8b6249714c:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "cleanup": {
+        "id": "20b4a310-066c-4069-ad95-2a8b6249714c",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      }
+    }
+  ]
+}
