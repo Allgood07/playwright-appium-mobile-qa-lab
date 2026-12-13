@@ -1,7 +1,11 @@
 import React, { useRef, useState } from 'react';
-import { Button, Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Button, Keyboard, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
-const apiBase = 'http://10.0.2.2:3100';
+const isIOS = Platform.OS === 'ios';
+const apiBase = isIOS ? 'http://localhost:3100' : 'http://10.0.2.2:3100';
+
+// On iOS keep the visible accessibility label and set the native identifier separately.
+const locator = (id: string) => isIOS ? { testID: id } : { accessibilityLabel: id };
 
 type Submission = { submissionId: string; text: string };
 type Delivery = {
@@ -45,31 +49,31 @@ export default function App({ runId }: { runId?: string | null }) {
 
   return (
     <View style={styles.screen}>
-      <Text accessible accessibilityLabel="mobile-qa-lab-ready" style={styles.title}>
+      <Text accessible {...locator('mobile-qa-lab-ready')} style={styles.title}>
         Mobile QA Lab is ready
       </Text>
       {runId && (
         <View style={styles.form}>
           <Text style={styles.copy}>Поручение</Text>
           <TextInput
-            accessibilityLabel="assignment-input"
+            {...locator('assignment-input')}
             style={styles.input}
             value={draft}
             onChangeText={text => { setDraft(text); setDelivery(undefined); }}
             editable={canEdit}
             maxLength={200}
           />
-          <Button title="Отправить" accessibilityLabel="assignment-send" disabled={!draft.trim() || !canEdit} onPress={sendNew} />
+          <Button title="Отправить" {...locator('assignment-send')} disabled={!draft.trim() || !canEdit} onPress={sendNew} />
           {delivery?.state === 'unconfirmed' && (
             <>
-              <Text accessible accessibilityLabel="assignment-unconfirmed" style={styles.copy}>
+              <Text accessible {...locator('assignment-unconfirmed')} style={styles.copy}>
                 Подтверждение не получено
               </Text>
-              <Button title="Повторить" accessibilityLabel="assignment-retry" onPress={() => void deliver(delivery.submission)} />
+              <Button title="Повторить" {...locator('assignment-retry')} onPress={() => void deliver(delivery.submission)} />
             </>
           )}
           {delivery?.state === 'confirmed' && (
-            <Text accessible accessibilityLabel="assignment-confirmed" style={styles.copy}>
+            <Text accessible {...locator('assignment-confirmed')} style={styles.copy}>
               Поручение принято
             </Text>
           )}

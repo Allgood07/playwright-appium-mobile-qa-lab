@@ -1,0 +1,28 @@
+{
+  "test": "iOS shows a lost response after one native Send while the API stores one task",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "afterSingleSend": {
+    "attempts": [
+      {
+        "submissionId": "a45abc69-a24b-4981-b3fc-97dd4ea227ba:1",
+        "outcome": "response-dropped"
+      }
+    ],
+    "tasks": [
+      {
+        "taskId": "e1c5bddd-dd5b-49d6-a69b-8db588a5edad",
+        "submissionId": "a45abc69-a24b-4981-b3fc-97dd4ea227ba:1",
+        "text": "Проверить остаток льда к вечерней смене"
+      }
+    ]
+  },
+  "cleanup": {
+    "id": "a45abc69-a24b-4981-b3fc-97dd4ea227ba",
+    "deleteStatus": 204,
+    "subsequentGetStatus": 404
+  }
+}
