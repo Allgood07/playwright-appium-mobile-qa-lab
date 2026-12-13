@@ -23,9 +23,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     window = UIWindow(frame: UIScreen.main.bounds)
 
+    // A simulator test may pass its isolated API run as a process launch argument.
+    let args = ProcessInfo.processInfo.arguments
+    let initialProperties: [String: Any]? = args.firstIndex(of: "--lab-run-id").flatMap { index in
+      guard args.indices.contains(index + 1), UUID(uuidString: args[index + 1]) != nil else { return nil }
+      return ["runId": args[index + 1]]
+    }
+
     factory.startReactNative(
       withModuleName: "MobileQaLab",
       in: window,
+      initialProperties: initialProperties,
       launchOptions: launchOptions
     )
 
