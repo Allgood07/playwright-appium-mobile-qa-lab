@@ -27,8 +27,21 @@ unzip -Z1 "$apk" > diagnostics/apk-entries.txt
 grep -Fx "lib/$abi/libreactnative.so" diagnostics/apk-entries.txt
 grep -Fx "lib/$abi/libhermes.so" diagnostics/apk-entries.txt
 
-# No browser installation: the spec uses Appium and Playwright's APIRequestContext.
-DEBUG=pw:webserver npm run test:assignment 2>&1 | tee diagnostics/playwright.log
+# Both tests use Appium and Playwright's APIRequestContext, not a browser.
+report=diagnostics/playwright-results.json
+DEBUG=pw:webserver PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_JSON_OUTPUT_FILE="$report" \
+  npx --no-install playwright test --workers=1 --retries=0 --reporter=list,html,json --output=test-results/ci-business \
+    tests/assignment-retry.spec.ts tests/assignment-same-text.spec.ts 2>&1 | tee diagnostics/playwright.log
+
+# A successful exit alone is insufficient: require both files, two passes, and no skips or extra attempts.
+jq -e '
+  [.suites[] | recurse(.suites[]?) | .specs[]?] as $specs
+  | ($specs | map(.file | split("/") | last) | sort) == ["assignment-retry.spec.ts", "assignment-same-text.spec.ts"]
+    and (.stats.expected == 2 and .stats.unexpected == 0 and .stats.flaky == 0 and .stats.skipped == 0)
+    and all($specs[]; (.tests | length) == 1 and (.tests[0].results | map(.status)) == ["passed"])
+' "$report" >/dev/null
+printf 'Verified 2 passed, 0 skipped:\n'
+jq -r '.suites[] | recurse(.suites[]?) | .specs[]? | "- \(.file): \(.title)"' "$report"
 
 packages=$(adb -s "$ANDROID_SERIAL" shell pm list packages com.mobileqalab)
 [[ -z "$packages" ]]

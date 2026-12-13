@@ -4,13 +4,20 @@
 
 [Watch the 29-second Android demo (MP4, no audio)](docs/demo/assignment-retry.mp4?raw=true) · [API data from that exact recording](docs/demo/api-observation.json). It shows the lost confirmation → Home → return → Retry → «Поручение принято», then the independent task count. The video is a separate normal-mode run, not footage from CI or the control test.
 
-[Business spec](tests/assignment-retry.spec.ts) · [Completed GitHub Actions run #48984465029](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/48984465029) · [Normal and control commands](#normal-and-control-runs) · [Stage B observations and owner review](docs/stage-b-evidence.md)
+[Stage B spec](tests/assignment-retry.spec.ts) · [Stage D spec](tests/assignment-same-text.spec.ts) · [Normal and control commands](#normal-and-control-runs) · [Stage B observations and owner review](docs/stage-b-evidence.md)
 
 Appium drives the native UI and checks foreground/background state. Playwright’s separate API client reads what was stored before backgrounding and after retry. The [original app launch and `/health` smoke](tests/android-smoke.spec.ts) is unchanged. No browser or Metro server is needed. The lab models a lost reply on an Android emulator, not process death, iOS, or a real production outage.
 
 ## CI evidence
 
-The linked run passed the normal business spec on Ubuntu 24.04 with an Android 15 (`x86_64`) emulator. It checks the running emulator ABI against the React Native and Hermes libraries in the APK before Appium launches it. The run page has `android-playwright-report` (unzip and open `index.html`) and `android-diagnostics` artifacts; GitHub requires sign-in for downloads. The workflow also captures logcat, activity state, and an emulator screenshot on test failure.
+The Android CI job runs exactly two normal scenarios in one Playwright invocation on Android 15 (`x86_64`), using one APK build, one worker, and no retries:
+
+- **B — Retry after backgrounding:** two attempts with one submission ID leave one task.
+- **D — Two independent Sends with the same text:** four attempts with two submission IDs leave two distinct tasks.
+
+Each test provisions and cleans up its own API run and Appium session. CI checks the emulator ABI against the React Native and Hermes libraries in the APK and requires **2 passed, 0 skipped** for the two spec files. The `android-playwright-report` artifact contains one `index.html` for both tests; `android-diagnostics` contains the results and, on test failure, logcat, activity state, and a screenshot. GitHub requires sign-in for artifact downloads.
+
+`LAB_DUPLICATE_TASKS=1` (B: an extra task on retry) and `LAB_DEDUP_BY_TEXT=1` (D: a missing task for an independent Send) are intentionally failing controls. They are disabled in CI and [reproduced separately](#normal-and-control-runs). [Historical run #48984465029](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/48984465029) covers B only.
 
 ## Local reproduction verified
 
@@ -29,7 +36,7 @@ From a fresh clone on macOS 15.7.4 (Apple Silicon), using the SDK packages below
 
 ## Build and run
 
-Work from the repository root. To reproduce Stage D, use the `stage-d` branch. Set `JAVA_HOME` and `ANDROID_HOME` to your JDK 17 and SDK locations:
+Work from the repository root. Set `JAVA_HOME` and `ANDROID_HOME` to your JDK 17 and SDK locations:
 
 ```sh
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/19.0/bin:$PATH"

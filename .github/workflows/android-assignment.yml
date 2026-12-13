@@ -1,4 +1,4 @@
-name: Android assignment retry
+name: Android assignment scenarios
 
 on:
   push:
@@ -22,6 +22,7 @@ jobs:
     env:
       APPIUM_HOME: ${{ github.workspace }}/.appium
       LAB_DUPLICATE_TASKS: '0'
+      LAB_DEDUP_BY_TEXT: '0'
 
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -77,7 +78,7 @@ jobs:
             test -w /dev/kvm
           } 2>&1 | tee diagnostics/kvm.log
 
-      - name: Boot emulator and run the normal business spec
+      - name: Boot emulator and run the B and D business specs
         uses: reactivecircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
         env:
           ANDROID_SERIAL: emulator-5554
