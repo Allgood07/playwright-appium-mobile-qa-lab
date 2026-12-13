@@ -1,0 +1,55 @@
+name: API assignment contracts
+
+on:
+  push:
+    branches: [main, 'api/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-contracts:
+    name: Playwright API (F1 and F2)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: api-tests/package-lock.json
+
+      - name: Install API test dependencies only
+        run: npm ci --prefix api-tests
+      - name: Run both API contracts
+        run: npm run test:api
+      - name: Verify both named results and report duration
+        shell: bash
+        run: |
+          report=test-results/api/results.json
+          jq -e '
+            [.suites[] | recurse(.suites[]?) | .specs[]?] as $specs
+            | ($specs | map(.title) | sort) == [
+                "F1: two concurrent deliveries of one submission keep one task",
+                "F2: conflicting text cannot overwrite an existing submission"
+              ]
+              and (.stats.expected == 2 and .stats.unexpected == 0 and .stats.skipped == 0 and .stats.flaky == 0)
+              and all($specs[]; (.tests | length) == 1 and (.tests[0].results | map(.status)) == ["passed"])
+          ' "$report" >/dev/null
+          jq -r '"**2 passed, 0 skipped; Playwright duration: \(.stats.duration) ms.**", "", (.suites[] | recurse(.suites[]?) | .specs[]? | "- \(.title)")' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload API reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: api-assignment-report
+          path: |
+            playwright-report/api/
+            test-results/api/
+          if-no-files-found: warn
+          retention-days: 14
