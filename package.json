@@ -13,6 +13,7 @@
     "appium:start": "appium --address 127.0.0.1 --port 4723",
     "test:android": "playwright test tests/android-smoke.spec.ts",
     "test:assignment": "playwright test tests/assignment-retry.spec.ts",
+    "test:api": "npm --prefix api-tests test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

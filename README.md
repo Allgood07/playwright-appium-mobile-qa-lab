@@ -24,6 +24,22 @@ Each test provisions and cleans up its own API run and Appium session. CI checks
 
 `LAB_DUPLICATE_TASKS=1` (B: an extra task on retry) and `LAB_DEDUP_BY_TEXT=1` (D: a missing task for an independent Send) are intentionally failing controls. They are disabled in CI and [reproduced separately](#normal-and-control-runs). [Historical run #48984465029](https://github.com/Allgood07/playwright-appium-mobile-qa-lab/actions/runs/48984465029) covers B only.
 
+## API-only contract checks (F)
+
+- **F1:** two client requests for the same submission are in flight together. One reply is lost, the other acknowledges the task, and an independent GET finds two attempts but only one task. This checks concurrent client delivery, not all possible races.
+- **F2:** reusing an ID with different text returns `409` and leaves the entire original task record unchanged.
+
+From the repository root, with Node and npm (no Android setup, Appium, APK, or browser installation):
+
+```sh
+npm ci --prefix api-tests
+npm run test:api
+```
+
+The API-only configuration starts the existing server in normal mode. Each case creates and removes its own run and verifies `DELETE 204 → GET 404`. The [independent GitHub Actions workflow](.github/workflows/api-assignments.yml) checks both named tests, **2 passed, 0 skipped**, with no retries, and uploads the HTML report and JSON results. Locally, open `playwright-report/api/index.html` for the requests, outcomes and snapshots.
+
+Use F to check the server storage contract. Use the mobile B/D/E scenarios to check user actions and app state, including backgrounding, native Retry, and Android cold recovery. Passing F is not a substitute for the mobile tests.
+
 ## Local reproduction verified
 
 From a fresh clone on macOS 15.7.4 (Apple Silicon), using the SDK packages below, `npm ci`, a fresh UiAutomator2 install, and a fresh ARM64 APK: normal **1 passed (16.8 s)**; duplicate control **1 failed at task count (expected 1, received 2)**; original smoke **1 passed (10.3 s)**. One worker, no Playwright retries.
