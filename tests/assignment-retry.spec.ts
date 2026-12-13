@@ -50,6 +50,11 @@ test('one submission, two attempts, one task', async ({ android, run }, testInfo
     expect(await screen.isRetryVisible()).toBe(true);
   });
 
+  await test.step('Server state is unchanged before manual Retry', async () => {
+    const beforeManualRetry = await run.observe('server-before-manual-retry');
+    expect(beforeManualRetry).toEqual(before);
+  });
+
   await test.step('Retry confirms in UI; the API must show two attempts and one task', async () => {
     await screen.retry();
     expect(await screen.readConfirmation()).toBe('Поручение принято');
