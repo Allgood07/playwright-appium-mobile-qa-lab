@@ -29,7 +29,7 @@ From a fresh clone on macOS 15.7.4 (Apple Silicon), using the SDK packages below
 
 ## Build and run
 
-Work from the repository root. To reproduce the review branch before it is merged, use `git clone --branch stage-c https://github.com/Allgood07/playwright-appium-mobile-qa-lab.git`. Set `JAVA_HOME` and `ANDROID_HOME` to your JDK 17 and SDK locations:
+Work from the repository root. To reproduce Stage D, use the `stage-d` branch. Set `JAVA_HOME` and `ANDROID_HOME` to your JDK 17 and SDK locations:
 
 ```sh
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/19.0/bin:$PATH"
@@ -59,32 +59,63 @@ In a second terminal with the same SDK and JDK environment, from the repository 
 export APPIUM_HOME="$PWD/.appium"
 adb -s emulator-5556 wait-for-device
 adb -s emulator-5556 shell getprop sys.boot_completed  # wait for 1 before proceeding
+mkdir -p test-results/console
 ```
 
 ### Normal and control runs
 
+Run each command separately so the expected control failure does not stop the next run. Console output is saved to a separate log for each run.
+
+#### Stage B: retry across a background transition
+
 Run the normal scenario (exit `0`):
 
 ```sh
-ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=0 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-normal \
-  npm run test:assignment -- --output=test-results/assignment-normal
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=0 LAB_DEDUP_BY_TEXT=0 \
+  PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-normal \
+  npm run test:assignment -- --output=test-results/assignment-normal >test-results/console/assignment-normal.log 2>&1
 ```
 
 Run the same spec and assertions with server deduplication disabled (expected exit `1`, `stored tasks after retry`: expected `1`, received `2`):
 
 ```sh
-ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=1 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-control \
-  npm run test:assignment -- --output=test-results/assignment-control
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=1 LAB_DEDUP_BY_TEXT=0 \
+  PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/assignment-control \
+  npm run test:assignment -- --output=test-results/assignment-control >test-results/console/assignment-control.log 2>&1
 ```
 
-`LAB_DUPLICATE_TASKS` defaults to `0`. Both modes drop the first response **after** saving the task; only handling of the retry differs. Playwright attaches before/after server data, the Appium lifecycle states and a screenshot of the confirmation to each report. Open one with `npx --no-install playwright show-report playwright-report/assignment-normal` (or substitute `assignment-control`). To run the original smoke separately:
+`LAB_DUPLICATE_TASKS` defaults to `0`. Both Stage B runs drop the first response **after** saving the task; only handling of the retry differs. Playwright attaches before/after server data, the Appium lifecycle states and a screenshot of the confirmation to each report. Open one with `npx --no-install playwright show-report playwright-report/assignment-normal` (or substitute `assignment-control`).
+
+#### Stage D: independent Sends with identical text
+
+In one native session, Send the same assignment twice, using Retry after each lost response. In normal mode both confirmations appear, the API reports `A drop, A ack, B drop, B ack` with distinct submission IDs, and two tasks are stored (exit `0`):
+
+```sh
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=0 LAB_DEDUP_BY_TEXT=0 \
+  PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/same-text-normal \
+  npx --no-install playwright test tests/assignment-same-text.spec.ts --output=test-results/same-text-normal >test-results/console/same-text-normal.log 2>&1
+```
+
+Run the same spec with the opt-in text deduplication control. The API incorrectly stores one task per text, not per submission ID. Response loss, acknowledgments and attempt order are unchanged; both Sends are confirmed. The expected exit is `1`, only at `stored tasks after two independent Sends (Stage D)`: expected `2`, received `1`.
+
+```sh
+ANDROID_SERIAL=emulator-5556 LAB_DUPLICATE_TASKS=0 LAB_DEDUP_BY_TEXT=1 \
+  PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/same-text-control \
+  npx --no-install playwright test tests/assignment-same-text.spec.ts --output=test-results/same-text-control >test-results/console/same-text-control.log 2>&1
+```
+
+`LAB_DEDUP_BY_TEXT` defaults to `0`. The API refuses to start if both controls are `1`. Open the report with `npx --no-install playwright show-report playwright-report/same-text-normal` (or substitute `same-text-control`) and compare `server-before-second-send`, `server-after-second-send` (after B loses its response, before Retry), and `server-after-second-retry`.
+
+#### Original smoke
+
+To run the original smoke separately:
 
 ```sh
 ANDROID_SERIAL=emulator-5556 PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/smoke \
   npm run test:android -- --output=test-results/smoke
 ```
 
-Playwright starts and stops the loopback API and Appium. The business fixture allocates a unique in-memory run and passes its ID to the app via an Android intent. The app sends the actual POSTs via the emulator’s host alias `10.0.2.2`; Playwright reads the run separately at `127.0.0.1`. The fixture deletes that run and verifies `GET` returns `404` even after the expected failure. Use a dedicated emulator: Appium installs and removes `com.mobileqalab` with `fullReset`. Stop the emulator when finished:
+Playwright starts and stops the loopback API and Appium. The business fixture allocates a unique in-memory run and passes its ID to the app via an Android intent. The app sends the actual POSTs via the emulator’s host alias `10.0.2.2`; Playwright reads the run separately at `127.0.0.1`. For each Stage B and D run, check the `run-cleanup` attachment for DELETE `204`, then GET `404`, including on the expected control failures. Use a dedicated emulator: Appium installs and removes `com.mobileqalab` with `fullReset`. Stop the emulator when finished:
 
 ```sh
 adb -s emulator-5556 emu kill
@@ -94,5 +125,6 @@ adb -s emulator-5556 emu kill
 
 - [`App.tsx`](App.tsx): React Native screen, submit/retry state and client-generated submission ID.
 - [`api/server.mjs`](api/server.mjs): local health and submission API, response drop, and per-run test endpoints.
-- [`tests/assignment-retry.spec.ts`](tests/assignment-retry.spec.ts): independently checks what was stored and what the user sees, in both server modes.
+- [`tests/assignment-retry.spec.ts`](tests/assignment-retry.spec.ts): independently checks what was stored and what the user sees after retrying across a background transition.
+- [`tests/assignment-same-text.spec.ts`](tests/assignment-same-text.spec.ts): checks that independent Sends with identical text do not overwrite or collapse tasks.
 - [`tests/android-smoke.spec.ts`](tests/android-smoke.spec.ts): the original native ready screen and API health check.

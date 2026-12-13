@@ -5,7 +5,7 @@ import { test as androidTest } from './android';
 type Attempt = { submissionId: string; outcome: 'response-dropped' | 'ack-sent' };
 type Task = { taskId: string; submissionId: string; text: string };
 type RunState = { attempts: Attempt[]; tasks: Task[] };
-type AssignmentRun = { id: string; observe: () => Promise<RunState> };
+type AssignmentRun = { id: string; observe: (attachmentName?: string) => Promise<RunState> };
 
 export const test = androidTest.extend<{ run: AssignmentRun }>({
   run: async ({ request }, use, testInfo) => {
@@ -16,8 +16,11 @@ export const test = androidTest.extend<{ run: AssignmentRun }>({
     try {
       await use({
         id,
-        async observe() {
+        async observe(attachmentName) {
           const response = await request.get(route);
+          if (attachmentName) {
+            await testInfo.attach(attachmentName, { contentType: 'application/json', body: await response.body() });
+          }
           expect(response.status(), 'observe only the current run').toBe(200);
           return response.json();
         },
