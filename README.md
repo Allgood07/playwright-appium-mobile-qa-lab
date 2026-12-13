@@ -6,7 +6,10 @@
 
 [Stage B spec](tests/assignment-retry.spec.ts) · [Stage D spec](tests/assignment-same-text.spec.ts) · [Normal and control commands](#normal-and-control-runs) · [Stage B observations and owner review](docs/stage-b-evidence.md)
 
-Appium drives the native UI and checks foreground/background state. Playwright’s separate API client reads what was stored before backgrounding and after retry. The [original app launch and `/health` smoke](tests/android-smoke.spec.ts) is unchanged. No browser or Metro server is needed. The lab models a lost reply on an Android emulator, not process death, iOS, or a real production outage.
+Appium drives the native UI and checks foreground/background state. Playwright’s separate API client reads what was stored before backgrounding and after retry. The [original app launch and `/health` smoke](tests/android-smoke.spec.ts) is unchanged. No browser or Metro server is needed. The lab models a lost reply, not process death or a real production outage.
+
+- **Android 15 emulator:** cases B and D run in GitHub Actions.
+- **iPhone 16e Simulator (iOS 26.3):** the short pilot and case B were verified locally through Appium XCUITest. See the [iOS instructions](ios/README.md) and [case B evidence](ios/evidence/assignment-retry.json). No iOS CI, physical iPhone test, or case D on iOS.
 
 ## CI evidence
 
