@@ -5,6 +5,11 @@ const host = '127.0.0.1';
 const port = 3100;
 const duplicateMode = process.env.LAB_DUPLICATE_TASKS ?? '0';
 if (!['0', '1'].includes(duplicateMode)) throw new Error('LAB_DUPLICATE_TASKS must be 0 or 1');
+const textDedupMode = process.env.LAB_DEDUP_BY_TEXT ?? '0';
+if (!['0', '1'].includes(textDedupMode)) throw new Error('LAB_DEDUP_BY_TEXT must be 0 or 1');
+if (duplicateMode === '1' && textDedupMode === '1') {
+  throw new Error('LAB_DUPLICATE_TASKS=1 and LAB_DEDUP_BY_TEXT=1 cannot be combined');
+}
 
 // This loopback-only lab keeps each run isolated, with no persistent storage.
 const runs = new Map();
@@ -47,10 +52,10 @@ async function handle(request, response) {
     const run = runs.get(testRunId);
     if (method === 'PUT') {
       if (run) return json(response, 409, { error: 'Run already exists' });
-      runs.set(testRunId, { attempts: [], tasks: [] });
+      runs.set(testRunId, { attempts: [], tasks: [], submittedTextById: new Map() });
       return json(response, 201, { runId: testRunId });
     }
-    if (method === 'GET' && run) return json(response, 200, run);
+    if (method === 'GET' && run) return json(response, 200, { attempts: run.attempts, tasks: run.tasks });
     if (method === 'DELETE' && runs.delete(testRunId)) return response.writeHead(204).end();
   }
 
@@ -62,18 +67,22 @@ async function handle(request, response) {
     if (!submission) return json(response, 400, { error: 'Invalid submission' });
 
     const { submissionId, text } = submission;
-    const existing = run.tasks.find(task => task.submissionId === submissionId);
-    if (existing && existing.text !== text) {
+    // A submission can be seen even when the storage control suppresses its task row.
+    const previousText = run.submittedTextById.get(submissionId);
+    const firstAttempt = previousText === undefined;
+    if (!firstAttempt && previousText !== text) {
       return json(response, 409, { error: 'Submission ID already used for different text' });
     }
 
+    const existing = run.tasks.find(task => textDedupMode === '1' ? task.text === text : task.submissionId === submissionId);
     const createTask = !existing || duplicateMode === '1';
     const task = createTask ? { taskId: randomUUID(), submissionId, text } : existing;
     if (createTask) run.tasks.push(task);
-    run.attempts.push({ submissionId, outcome: existing ? 'ack-sent' : 'response-dropped' });
+    if (firstAttempt) run.submittedTextById.set(submissionId, text);
+    run.attempts.push({ submissionId, outcome: firstAttempt ? 'response-dropped' : 'ack-sent' });
 
-    // The task and attempt are already stored. Close the connection before any response bytes.
-    if (!existing) return request.socket.destroy();
+    // Record the attempt before closing the connection without any response bytes.
+    if (firstAttempt) return request.socket.destroy();
     return json(response, createTask ? 201 : 200, { taskId: task.taskId });
   }
 
@@ -87,5 +96,5 @@ createServer((request, response) => {
     else response.destroy();
   });
 }).listen(port, host, () => {
-  console.log(`Lab API listening at http://${host}:${port} (LAB_DUPLICATE_TASKS=${duplicateMode})`);
+  console.log(`Lab API listening at http://${host}:${port} (LAB_DUPLICATE_TASKS=${duplicateMode}, LAB_DEDUP_BY_TEXT=${textDedupMode})`);
 });
