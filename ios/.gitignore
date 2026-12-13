@@ -1,0 +1,7 @@
+/Pods/
+/build/
+/DerivedData/
+/*.xcworkspace/
+.xcode.env.local
+xcuserdata/
+*.xcuserstate

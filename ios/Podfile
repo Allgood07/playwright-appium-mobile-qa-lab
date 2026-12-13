@@ -1,0 +1,22 @@
+# Use the iOS frameworks published for the React Native version in package-lock.json.
+ENV['RCT_USE_RN_DEP'] = '1'
+ENV['RCT_USE_PREBUILT_RNCORE'] = '1'
+
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+react_native_path = '../node_modules/react-native'
+
+target 'MobileQaLab' do
+  # This target has no additional native libraries to autolink.
+  use_react_native!(
+    :path => react_native_path,
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer, react_native_path, :mac_catalyst_enabled => false)
+  end
+end
