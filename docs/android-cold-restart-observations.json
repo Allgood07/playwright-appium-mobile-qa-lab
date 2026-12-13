@@ -1,0 +1,345 @@
+{
+  "baseline": "22cee30ae3d688f7ebbb79ecf0b12f404a504c48",
+  "testBeforeFix": "52bcc2b1417c1496cf852a10362a81cb9682389d",
+  "red": {
+    "stats": {
+      "total": 1,
+      "expected": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "beforeStop": {
+      "attempts": [
+        {
+          "submissionId": "89134055-d28b-4941-92d1-da8668af62eb:1",
+          "outcome": "response-dropped"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "4a3ec67d-be61-42f0-8f5a-36c8748db17a",
+          "submissionId": "89134055-d28b-4941-92d1-da8668af62eb:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "firstColdLaunch": {
+      "runId": "89134055-d28b-4941-92d1-da8668af62eb",
+      "before": 2507,
+      "stopped": null,
+      "after": 2602,
+      "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 607\nWaitTime: 613\nComplete",
+      "installTimes": [
+        "lastUpdateTime=2026-12-13 14:23:22",
+        "firstInstallTime=2026-12-13 14:23:22"
+      ],
+      "session": "beda8149-aef5-421f-846f-fee5a67a5b8f"
+    },
+    "afterFirstColdLaunch": {
+      "attempts": [
+        {
+          "submissionId": "89134055-d28b-4941-92d1-da8668af62eb:1",
+          "outcome": "response-dropped"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "4a3ec67d-be61-42f0-8f5a-36c8748db17a",
+          "submissionId": "89134055-d28b-4941-92d1-da8668af62eb:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "cleanup": {
+      "run-cleanup": {
+        "id": "89134055-d28b-4941-92d1-da8668af62eb",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      },
+      "other-run-cleanup": {
+        "id": "9f57bb36-c959-4dbf-9026-ac571ea3b3c8",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      }
+    },
+    "failure": {
+      "assertion": "restored draft after cold launch",
+      "expected": "Проверить остаток льда к вечерней смене",
+      "received": ""
+    }
+  },
+  "green": {
+    "stats": {
+      "total": 1,
+      "expected": 1,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": true
+    },
+    "beforeStop": {
+      "attempts": [
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "response-dropped"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "firstColdLaunch": {
+      "runId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a",
+      "before": 2494,
+      "stopped": null,
+      "after": 2586,
+      "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 517\nWaitTime: 520\nComplete",
+      "installTimes": [
+        "lastUpdateTime=2026-12-13 14:27:33",
+        "firstInstallTime=2026-12-13 14:27:33"
+      ],
+      "session": "15cf5e53-994e-465f-9ed0-3781045f9a3e"
+    },
+    "afterFirstColdLaunch": {
+      "attempts": [
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "response-dropped"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "cleanup": {
+      "run-cleanup": {
+        "id": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      },
+      "other-run-cleanup": {
+        "id": "8653b999-ff42-4e6d-802b-b0680bb4dd10",
+        "deleteStatus": 204,
+        "subsequentGetStatus": 404
+      }
+    },
+    "beforeRetry": {
+      "attempts": [
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "response-dropped"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "afterRetry": {
+      "attempts": [
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "response-dropped"
+        },
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "ack-sent"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "secondColdLaunch": {
+      "runId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a",
+      "before": 2586,
+      "stopped": null,
+      "after": 2654,
+      "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 515\nWaitTime: 519\nComplete",
+      "installTimes": [
+        "lastUpdateTime=2026-12-13 14:27:33",
+        "firstInstallTime=2026-12-13 14:27:33"
+      ],
+      "session": "15cf5e53-994e-465f-9ed0-3781045f9a3e"
+    },
+    "afterSecondColdLaunch": {
+      "attempts": [
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "response-dropped"
+        },
+        {
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "outcome": "ack-sent"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+          "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+          "text": "Проверить остаток льда к вечерней смене"
+        }
+      ]
+    },
+    "isolation": {
+      "otherRunBeforeSend": {
+        "attempts": [],
+        "tasks": []
+      },
+      "otherRunPending": {
+        "attempts": [
+          {
+            "submissionId": "8653b999-ff42-4e6d-802b-b0680bb4dd10:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "ebf73ed4-5691-40e1-b244-928c6b0febef",
+            "submissionId": "8653b999-ff42-4e6d-802b-b0680bb4dd10:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "otherRunAfterSwitchBack": {
+        "attempts": [
+          {
+            "submissionId": "8653b999-ff42-4e6d-802b-b0680bb4dd10:1",
+            "outcome": "response-dropped"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "ebf73ed4-5691-40e1-b244-928c6b0febef",
+            "submissionId": "8653b999-ff42-4e6d-802b-b0680bb4dd10:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "originalRunAfterIsolation": {
+        "attempts": [
+          {
+            "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+            "outcome": "response-dropped"
+          },
+          {
+            "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+            "outcome": "ack-sent"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "e21a0f3c-96d0-4920-9cac-d0dae39bf847",
+            "submissionId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a:1",
+            "text": "Проверить остаток льда к вечерней смене"
+          }
+        ]
+      },
+      "processes": {
+        "android-launch-other-run": {
+          "runId": "8653b999-ff42-4e6d-802b-b0680bb4dd10",
+          "before": 2654,
+          "stopped": null,
+          "after": 2710,
+          "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 697\nWaitTime: 703\nComplete",
+          "installTimes": [
+            "lastUpdateTime=2026-12-13 14:27:33",
+            "firstInstallTime=2026-12-13 14:27:33"
+          ],
+          "session": "15cf5e53-994e-465f-9ed0-3781045f9a3e"
+        },
+        "android-return-to-confirmed-run": {
+          "runId": "3fbedba4-1e25-4a51-a7a6-2214d52fe62a",
+          "before": 2710,
+          "stopped": null,
+          "after": 2771,
+          "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 646\nWaitTime: 648\nComplete",
+          "installTimes": [
+            "lastUpdateTime=2026-12-13 14:27:33",
+            "firstInstallTime=2026-12-13 14:27:33"
+          ],
+          "session": "15cf5e53-994e-465f-9ed0-3781045f9a3e"
+        },
+        "android-return-to-other-pending-run": {
+          "runId": "8653b999-ff42-4e6d-802b-b0680bb4dd10",
+          "before": 2771,
+          "stopped": null,
+          "after": 2822,
+          "launchOutput": "Starting: Intent { cmp=com.mobileqalab/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.mobileqalab/.MainActivity\nTotalTime: 679\nWaitTime: 680\nComplete",
+          "installTimes": [
+            "lastUpdateTime=2026-12-13 14:27:33",
+            "firstInstallTime=2026-12-13 14:27:33"
+          ],
+          "session": "15cf5e53-994e-465f-9ed0-3781045f9a3e"
+        }
+      }
+    }
+  },
+  "regressions": {
+    "e1-android-bd": {
+      "stats": {
+        "total": 2,
+        "expected": 2,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "tests": [
+        {
+          "test": "one submission, two attempts, one task",
+          "cleanup": {
+            "id": "e29135bb-467a-4c45-b57d-4bad2e395dd5",
+            "deleteStatus": 204,
+            "subsequentGetStatus": 404
+          }
+        },
+        {
+          "test": "two independent Sends with the same text create two tasks",
+          "cleanup": {
+            "id": "4a2b8f89-09ba-476d-872b-860dab1ae90f",
+            "deleteStatus": 204,
+            "subsequentGetStatus": 404
+          }
+        }
+      ]
+    },
+    "e1-ios-b": {
+      "stats": {
+        "total": 1,
+        "expected": 1,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": true
+      },
+      "tests": [
+        {
+          "test": "iOS resumes the same assignment and retries without duplicating its task",
+          "cleanup": {
+            "id": "6f821feb-6ac0-44d3-a836-4c7512ff4593",
+            "deleteStatus": 204,
+            "subsequentGetStatus": 404
+          }
+        }
+      ]
+    }
+  }
+}
